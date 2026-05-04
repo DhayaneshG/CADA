@@ -1,0 +1,246 @@
+<head>
+<title>Crowd Aware Antenna Monitoring System</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI', Arial, sans-serif;
+    background: radial-gradient(circle at top, #000000, #000000 70%);
+    color:white;
+    overflow:hidden;
+}
+
+/* main layout */
+.container{
+    display:flex;
+    height:100vh;
+    backdrop-filter: blur(20px);
+}
+
+/* ===== LEFT PANEL ===== */
+.left-panel{
+    width:25%;
+    padding:10px;
+    box-sizing:border-box;
+    border-right:1px solid rgba(0, 0, 0, 0.05);
+    background: transparent;
+}
+
+/* heading */
+h1{
+    color:#a3ff12;
+    margin-bottom:25px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+/* ===== CARD DESIGN (GLASS + NEON) ===== */
+.card{
+    align-items:center;
+    background: linear-gradient(145deg,#000000,#000000 ,#041c0f 85%);
+    padding:22px;
+    margin-bottom:22px;
+    border-radius:18px;
+    border:1px solid rgba(0,255,120,0.08);
+    box-shadow: 
+        inset 0 0 40px rgba(0,255,100,0.05),
+        0 10px 40px rgba(0,0,0,0.6);
+    transition:0.35s;
+}
+
+/* card titles */
+.card h3{
+    color:#a3ff12;
+    font-weight:600;
+    letter-spacing:1px;
+    margin-bottom:15px;
+}
+
+/* text */
+.status{
+    font-size:18px;
+    margin:8px 0;
+    color:#cbd5e1;
+}
+
+/* active / inactive */
+.active{
+    color:#a3ff12;
+    font-weight:bold;
+    text-shadow:0 0 8px rgba(163,255,18,0.6);
+}
+
+.inactive{
+    color:#ff4d4d;
+    font-weight:bold;
+}
+
+/* ===== RIGHT PANEL ===== */
+.right-panel{
+    width:75%;
+    background: radial-gradient(circle at top,#020617,#000000 80%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+}
+
+/* title */
+.video-title{
+    color:#a3ff12;
+    font-size:36px;
+    font-weight:600;
+    height:10%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    letter-spacing:1px;
+    text-shadow:0 0 18px rgba(163,255,18,0.7);
+}
+
+.video-grid{
+    width: 88%;
+    height: 90%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:1fr 1fr;
+    gap:12px;
+    padding:20px;
+    border:2px solid #000000;
+    border-radius:18px;
+    box-shadow:0 0 25px #00000055;
+}
+
+.video-grid video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:12px;
+    border:2px solid #f6f6f6;
+    box-shadow:0 0 15px #0488348b;
+}
+
+/* hover glow video */
+video:hover{
+    transform:scale(1.01);
+    box-shadow:
+        0 0 40px rgba(163,255,18,0.45),
+        0 0 120px rgba(0,0,0,1);
+}
+
+/* ===== SCROLLBAR (PRO TOUCH) ===== */
+::-webkit-scrollbar{
+    width:6px;
+}
+::-webkit-scrollbar-track{
+    background:black;
+}
+::-webkit-scrollbar-thumb{
+    background:#a3ff12;
+    border-radius:10px;
+}
+
+/* ===== FUTURISTIC GLOW BACKGROUND EFFECT ===== */
+body::before{
+    content:"";
+    position:absolute;
+    width:600px;
+    height:600px;
+    background:radial-gradient(circle,#39ff14 0%,transparent 70%);
+    opacity:0.08;
+    top:-150px;
+    right:-150px;
+    filter:blur(120px);
+}
+
+body::after{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:radial-gradient(circle,#00ffa6 0%,transparent 70%);
+    opacity:0.06;
+    bottom:-150px;
+    left:-150px;
+    filter:blur(120px);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT SIDE DETAILS -->
+    <div class="left-panel">
+       
+
+        <div class="card">
+            <h3>Crowd Information</h3>
+            <p class="status">Region A: <span id="a">5</span> people</p>
+            <p class="status">Region B: <span id="b">12</span> people</p>
+            <p class="status">Region C: <span id="c">3</span> people</p>
+            <p class="status">Region D: <span id="d">7</span> people</p>
+        </div>
+
+        <div class="card">
+            <h3>Most Crowded Region</h3>
+            <p class="status active" id="crowded">Region B</p>
+        </div>
+
+        <div class="card">
+            <h3>Antenna Status</h3>
+            <p class="status">Connected Antenna:
+                <span class="active" id="antenna">B</span>
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>System Status</h3>
+            <p class="status active">● Connected</p>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE VIDEO -->
+    <div class="right-panel">
+         <div class="video-title">📡 Smart Antenna Monitoring</div>
+<div class="video-grid">
+
+<video autoplay muted loop>
+    <source src="{{ url_for('static', filename='cam1.mp4') }}" type="video/mp4">
+</video>
+
+<video autoplay muted loop>
+    <source src="{{ url_for('static', filename='cam2.mp4') }}" type="video/mp4">
+</video>
+
+<video autoplay muted loop>
+    <source src="{{ url_for('static', filename='cam3.mp4') }}" type="video/mp4">
+</video>
+
+<video autoplay muted loop>
+    <source src="{{ url_for('static', filename='cam4.mp4') }}" type="video/mp4">
+</video>
+
+</div>
+    </div>
+
+</div>
+<script>
+function update(){
+ fetch('/data')
+ .then(r=>r.json())
+ .then(data=>{
+    document.getElementById("a").innerText=data.A
+    document.getElementById("b").innerText=data.B
+    document.getElementById("c").innerText=data.C
+    document.getElementById("d").innerText=data.D
+    document.getElementById("crowded").innerText="Region "+data.crowded
+    document.getElementById("antenna").innerText=data.crowded
+ })
+}
+setInterval(update,2000)
+</script>
+</body>
+</html>
